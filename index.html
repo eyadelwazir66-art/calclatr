@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آلة حاسبة فاخرة واحترافية</title>
+    
+    <style>
+        /* ======================== 🎨 CSS (التصميم الفاخر والاستجابة) ======================== */
+
+        :root {
+            --dark-bg: #282c34; /* خلفية داكنة */
+            --key-bg: #3c4149; /* لون الأزرار */
+            --operator-color: #f7931e; /* لون العمليات (برتقالي مميز) */
+            --text-color: #e0e0e0;
+        }
+
+        html {
+            font-size: 62.5%; /* 1rem = 10px */
+            box-sizing: border-box;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: inherit;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Arial', sans-serif;
+            padding: 2rem; /* للتأكد من وجود مساحة حول الحاسبة على الموبايل */
+        }
+
+        /* حاوية الآلة الحاسبة */
+        .calculator {
+            width: 38rem; 
+            border-radius: 2rem;
+            padding: 2.5rem;
+            background-color: var(--dark-bg);
+            /* تأثير النيومورف (Neumorphism) الداكن */
+            box-shadow: 1rem 1rem 2rem rgba(0, 0, 0, 0.5), -1rem -1rem 2rem rgba(60, 60, 60, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        /* شاشة تاريخ العمليات */
+        .history-display {
+            text-align: right;
+            color: rgba(255, 255, 255, 0.5); 
+            height: 3rem;
+            font-size: 2rem;
+            padding: 0 1rem;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        /* شاشة العرض الرئيسية (الفاخرة) */
+        .calculator-screen {
+            width: 100%;
+            font-size: 6rem;
+            height: 9rem;
+            border: none;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            text-align: right;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            /* إضاءة بسيطة لتمييز الأرقام */
+            text-shadow: 0 0 0.8rem rgba(247, 147, 30, 0.2);
+        }
+
+        /* حاوية الأزرار (شبكة) */
+        .calculator-keys {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem; 
+        }
+
+        /* الأزرار بشكل عام */
+        button {
+            height: 7rem;
+            background-color: var(--key-bg);
+            border: none;
+            border-radius: 1.5rem;
+            font-size: 3rem;
+            color: var(--text-color);
+            cursor: pointer;
+            box-shadow: 0.5rem 0.5rem 1rem rgba(0, 0, 0, 0.4), -0.5rem -0.5rem 1rem rgba(60, 60, 60, 0.1);
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        /* تأثير الضغط على الزر */
+        button:active {
+            box-shadow: inset 0.2rem 0.2rem 0.5rem rgba(0, 0, 0, 0.5), inset -0.2rem -0.2rem 0.5rem rgba(60, 60, 60, 0.2);
+            font-size: 2.8rem;
+        }
+
+        /* تنسيق أزرار العمليات (البرتقالي المميز) */
+        .operator {
+            color: var(--operator-color);
+        }
+
+        /* زر يساوي (يأخذ عمودين) */
+        .equal-sign {
+            grid-column: span 2;
+            background-color: var(--operator-color);
+            color: var(--dark-bg);
+            font-weight: bold;
+        }
+
+        .equal-sign:active {
+            background-color: #e58714; 
+            box-shadow: inset 0.2rem 0.2rem 0.5rem rgba(0, 0, 0, 0.5);
+        }
+
+        /* زر الصفر (يمتد على عمودين) */
+        .zero-key {
+            grid-column: span 2;
+        }
+
+        /* أزرار الوظائف (C, AC, %) */
+        .function-key {
+            color: #6c757d; 
+        }
+
+        /* ------------------------ الاستجابة (Responsive - للموبايل) ------------------------ */
+
+        @media (max-width: 450px) {
+            .calculator {
+                width: 100%; 
+                max-width: 35rem; 
+                padding: 1.5rem;
+            }
+
+            button {
+                height: 6rem; 
+                font-size: 2.5rem;
+                border-radius: 1.2rem;
+            }
+
+            .calculator-screen {
+                font-size: 5rem;
+                height: 7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator">
+        <div class="history-display"></div>
+        <input type="text" class="calculator-screen" value="0" disabled>
+
+        <div class="calculator-keys">
+
+            <button type="button" class="function-key" value="clear">C</button>
+            <button type="button" class="function-key" value="all-clear">AC</button>
+            <button type="button" class="function-key" value="percent">%</button>
+            <button type="button" class="operator" value="/">÷</button>
+
+            <button type="button" value="7">7</button>
+            <button type="button" value="8">8</button>
+            <button type="button" value="9">9</button>
+            <button type="button" class="operator" value="*">&times;</button>
+
+            <button type="button" value="4">4</button>
+            <button type="button" value="5">5</button>
+            <button type="button" value="6">6</button>
+            <button type="button" class="operator" value="-">-</button>
+
+            <button type="button" value="1">1</button>
+            <button type="button" value="2">2</button>
+            <button type="button" value="3">3</button>
+            <button type="button" class="operator" value="+">+</button>
+
+            <button type="button" class="zero-key" value="0">0</button>
+            <button type="button" class="decimal" value=".">.</button>
+            <button type="button" class="equal-sign operator" value="=">=</button>
+
+        </div>
+    </div>
+
+    <script>
+        const calculator = document.querySelector('.calculator');
+        const keys = calculator.querySelector('.calculator-keys');
+        const display = calculator.querySelector('.calculator-screen');
+        const historyDisplay = calculator.querySelector('.history-display');
+
+        let currentInput = '0';
+        let firstOperand = null;
+        let operator = null;
+        let waitingForSecondOperand = false;
+        let previousKeyType = '';
+
+        // دالة لتحديث شاشة العرض
+        function updateDisplay() {
+            display.value = currentInput;
+        }
+
+        // دالة لإدخال الأرقام
+        function inputDigit(digit) {
+            if (waitingForSecondOperand === true) {
+                currentInput = digit;
+                waitingForSecondOperand = false;
+            } else {
+                currentInput = currentInput === '0' ? digit : currentInput + digit;
+            }
+            previousKeyType = 'number';
+            updateDisplay();
+        }
+
+        // دالة لإدخال النقطة العشرية
+        function inputDecimal(dot) {
+            if (waitingForSecondOperand === true) {
+                currentInput = '0.';
+                waitingForSecondOperand = false;
+                return;
+            }
+
+            if (!currentInput.includes(dot)) {
+                currentInput += dot;
+            }
+            previousKeyType = 'decimal';
+            updateDisplay();
+        }
+
+        // دالة لمعالجة العمليات ( + - * / )
+        function handleOperator(nextOperator) {
+            const inputValue = parseFloat(currentInput);
+
+            if (operator && waitingForSecondOperand) {
+                operator = nextOperator;
+                historyDisplay.textContent = `${firstOperand} ${operator}`;
+                previousKeyType = 'operator';
+                return;
+            }
+
+            if (firstOperand === null) {
+                firstOperand = inputValue;
+            } else if (operator) {
+                const result = calculate(firstOperand, inputValue, operator);
+                currentInput = String(result);
+                firstOperand = result;
+            }
+
+            waitingForSecondOperand = true;
+            operator = nextOperator;
+
+            // تحديث شاشة التاريخ
+            historyDisplay.textContent = `${firstOperand} ${operator}`;
+            previousKeyType = 'operator';
+            updateDisplay();
+        }
+
+        // دالة الحساب الرئيسية
+        function calculate(first, second, op) {
+            if (op === '+') return first + second;
+            if (op === '-') return first - second;
+            if (op === '*') return first * second;
+            if (op === '/') {
+                if (second === 0) return 'Error'; // لتجنب القسمة على صفر
+                return first / second;
+            }
+            return second;
+        }
+
+        // دالة مسح كل شيء (AC)
+        function clearAll() {
+            currentInput = '0';
+            firstOperand = null;
+            operator = null;
+            waitingForSecondOperand = false;
+            historyDisplay.textContent = '';
+            previousKeyType = 'clear';
+            updateDisplay();
+        }
+
+        // دالة مسح الإدخال الحالي (C)
+        function clearEntry() {
+            currentInput = '0';
+            previousKeyType = 'clear';
+            updateDisplay();
+        }
+
+        // دالة النسبة المئوية (%)
+        function handlePercent() {
+            const value = parseFloat(currentInput);
+            currentInput = String(value / 100);
+            previousKeyType = 'percent';
+            updateDisplay();
+        }
+
+        // ------------------------ معالج الأحداث ------------------------
+        keys.addEventListener('click', (e) => {
+            const { target } = e;
+            if (!target.matches('button')) return;
+
+            const action = target.value;
+
+            if (!isNaN(parseFloat(action))) {
+                inputDigit(action);
+                return;
+            }
+
+            if (action === '.') {
+                inputDecimal(action);
+                return;
+            }
+
+            if (action === '+' || action === '-' || action === '*' || action === '/') {
+                handleOperator(action);
+                return;
+            }
+
+            if (action === '=') {
+                if (firstOperand !== null && operator !== null && previousKeyType !== 'equal') {
+                    const secondOperand = parseFloat(currentInput);
+                    // عرض العملية كاملة
+                    historyDisplay.textContent = `${firstOperand} ${operator} ${secondOperand} =`;
+                    
+                    const result = calculate(firstOperand, secondOperand, operator);
+                    currentInput = String(result);
+
+                    // إعادة تعيين المتغيرات استعداداً لعملية جديدة
+                    firstOperand = result;
+                    operator = null;
+                    waitingForSecondOperand = false;
+                    previousKeyType = 'equal';
+                    updateDisplay();
+                }
+                return;
+            }
+
+            if (action === 'all-clear') {
+                clearAll();
+                return;
+            }
+            
+            if (action === 'clear') {
+                clearEntry();
+                return;
+            }
+
+            if (action === 'percent') {
+                handlePercent();
+                return;
+            }
+        });
+
+        // تعيين القيمة الابتدائية للشاشة عند التحميل
+        updateDisplay();
+    </script>
+</body>
+</html>
